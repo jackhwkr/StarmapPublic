@@ -2,13 +2,21 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class Star : MonoBehaviour
 {
-    List<Star> connectedStars = new List<Star>();
+    List<Star> connectedStars = new();
     public List<Star> ConnectedStars { get { return connectedStars; } }
+
     int id;
     public int ID { get { return id; } }
+
+    string title;
+    public string Title { get { return title; } }
+
+    List<StarLink> links = new();
+    public List<StarLink> Links { get { return links; } }
 
     private void Start() {
         string idStr = string.Empty;
@@ -17,7 +25,11 @@ public class Star : MonoBehaviour
         }
 
         id = Convert.ToInt32(idStr);
-        //Debug.Log("ID Set");
+
+        //TEMPTITLE
+        title = name;
+
+        transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>().text = title;
     }
 
     public void FindConnections(List<Star> starList) {
@@ -29,8 +41,7 @@ public class Star : MonoBehaviour
                 nearestStar = star;
             }
 
-            if (Vector3.Distance(transform.position, star.transform.position) <= 15) { //15 is good but would need work
-                //Debug.Log(Vector3.Distance(transform.position, star.transform.position));
+            if (Vector3.Distance(transform.position, star.transform.position) <= 15) {
                 connectedStars.Add(star);
             }
         }
@@ -38,9 +49,19 @@ public class Star : MonoBehaviour
             connectedStars.Add(nearestStar);
             nearestStar.AddConnection(this);
         }
+
+        
     }
 
     public void AddConnection(Star star) {
         connectedStars.Add(star);
+    }
+
+    public void AddLink(StarLink link) {
+        links.Add(link);
+    }
+    public void ShowInfo() {
+        //Debug.Log(title);
+        transform.GetChild(0).gameObject.SetActive(!transform.GetChild(0).gameObject.activeSelf);
     }
 }

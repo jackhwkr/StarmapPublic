@@ -7,6 +7,7 @@ public class GenerateStars : MonoBehaviour
 {
     [SerializeField, Range(0, 250)]
     int starCount;
+    public int StarCount {  get { return starCount; } }
 
     [SerializeField]
     GameObject starPrefab;
@@ -16,6 +17,7 @@ public class GenerateStars : MonoBehaviour
 
     List<RectInt> rectList = new List<RectInt>();
     List<Star> starList = new List<Star>();
+    public List<Star> StarList { get { return starList; } }
 
     public void Generate() {
         transform.parent.GetChild(1).gameObject.SetActive(false);

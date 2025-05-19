@@ -24,8 +24,8 @@ public class CameraControls : MonoBehaviour
         }
 
         Vector3 newPos = transform.position + transformBuffer;
-        newPos.x = (newPos.x < -72) ? -72 : (newPos.x > 72) ? 72 : newPos.x;
-        newPos.y = (newPos.y < -65) ? -65 : (newPos.y > 65) ? 65 : newPos.y;
+        newPos.x = (newPos.x < -72-12) ? -72-12 : (newPos.x > 72+12) ? 72+12 : newPos.x;
+        newPos.y = (newPos.y < -65-9) ? -65-9 : (newPos.y > 65+9) ? 65+9 : newPos.y;
         transform.position = newPos;
 
         if (Input.GetKey(KeyCode.Escape)) {

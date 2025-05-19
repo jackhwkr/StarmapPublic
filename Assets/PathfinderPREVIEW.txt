@@ -1,0 +1,152 @@
+// Online C# Editor for free
+// Write, Edit and Run your C# code using C# Online Compiler
+
+using System;
+using System.Collections.Generic;
+
+class Node {
+    List<int> linkDists = new();
+    public List<int> LinkDists { get { return linkDists; } }
+    
+    List<Node> linkedNodes = new();
+    public List<Node> LinkedNodes { get { return linkedNodes; } }
+    
+    string name;
+    public string Name { get { return name; } }
+    
+    int id;
+    public int ID { get { return id; } }
+    
+    public Node(string _name, int _id, int[] links) {
+        name = _name;
+        id = _id;
+        foreach (int link in links) {
+            linkDists.Add(link);
+        }
+    }
+    
+    public void SetLinks(Node[] nodes) {
+        foreach (Node node in nodes) {
+            linkedNodes.Add(node);
+        }
+    }
+}
+
+public class HelloWorld
+{
+    public static HelloWorld instance;
+    public HelloWorld() {
+        instance = this;
+    }
+    
+    static int nodeCount = 8;
+    int[] shortestPaths;
+    
+    public static void Main(string[] args) {
+        new HelloWorld();
+        
+        Node A = new Node("A", 0, new[] {2});
+        Node B = new Node("B", 1, new[] {1, 2});
+        Node C = new Node("C", 2, new[] {5, 3});
+        Node D = new Node("D", 3, new[] {2, 1});
+        Node E = new Node("E", 4, new[] {1, 2});
+        Node F = new Node("F", 5, new[] {5, 1, 2});
+        Node G = new Node("G", 6, new[] {1});
+        Node H = new Node("H", 7, new[] {2, 3, 1});
+        
+        A.SetLinks(new[] {D});
+        B.SetLinks(new[] {E, H});
+        C.SetLinks(new[] {F, H});
+        D.SetLinks(new[] {A, F});
+        E.SetLinks(new[] {B, F});
+        F.SetLinks(new[] {C, D, E});
+        G.SetLinks(new[] {H});
+        H.SetLinks(new[] {B, C, G});
+
+        Node[] nodes = new Node[8] {A, B, C, D, E, F, G, H};
+
+        Pathfind(C, nodes);
+        
+        Console.WriteLine();
+        ReturnPath(A);
+        ReturnPath(B);
+        ReturnPath(C);
+        ReturnPath(D);
+        ReturnPath(E);
+        ReturnPath(F);
+        ReturnPath(G);
+    }
+    
+    private static void Pathfind(Node target, Node[] nodes) {
+        instance.shortestPaths = new int[nodeCount];
+        for (int i = 0; i < nodeCount; i++) {
+            instance.shortestPaths[i] = 99999999;
+        }
+        
+        instance.shortestPaths[target.ID] = 0;
+        
+        SearchNode(target, 0);
+        
+        for (int i = 0; i < nodeCount; i++) {
+            Console.WriteLine($"{nodes[i].Name}: {instance.shortestPaths[i]}");
+        }
+    }
+    
+    private static void SearchNode(Node target, int distanceHere) {
+        foreach (Node node in target.LinkedNodes) {
+            int arrPos = 0;
+            for (int i = 0; i < node.LinkedNodes.Count; i++) {
+                if (node.LinkedNodes[i] == target) {
+                    arrPos = i;
+                    break;
+                }
+            }
+            
+            if (distanceHere + node.LinkDists[arrPos] < instance.shortestPaths[node.ID]) {
+                instance.shortestPaths[node.ID] = distanceHere + node.LinkDists[arrPos];
+                SearchNode(node, distanceHere + node.LinkDists[arrPos]);
+            }
+        }
+    }
+    
+    private static void ReturnPath(Node start) {
+        string pathStr = FindPath(start, "");
+        Console.WriteLine(pathStr);
+    }
+    
+    private static string FindPath(Node node, string str) {
+        
+        str += node.Name;
+        //Check if end reached
+        if (instance.shortestPaths[node.ID] != 0) {
+            int shortestPath = instance.shortestPaths[node.LinkedNodes[0].ID];
+            Node nextNode = node.LinkedNodes[0];
+            for (int i = 0; i < node.LinkedNodes.Count; i++) {
+                if (instance.shortestPaths[node.LinkedNodes[i].ID] < shortestPath) {
+                    shortestPath = instance.shortestPaths[node.LinkedNodes[i].ID];
+                    nextNode = node.LinkedNodes[i];
+                }
+            }
+            str = FindPath(nextNode, str);
+        }
+        return str;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

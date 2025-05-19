@@ -81,6 +81,7 @@ public class ConnectTxt : MonoBehaviour
             LineRenderer lr = lineObj.GetComponent<LineRenderer>();
             lr.SetPosition(0, end1);
             lr.SetPosition(1, end2);
+            lineObj.GetComponent<StarLink>().CreateLink(starList[id1 - 1], starList[id2 - 1]);
         }
     }
 

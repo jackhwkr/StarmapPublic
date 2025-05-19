@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5549763461696251568}
   - component: {fileID: 1414523799625762446}
+  - component: {fileID: -6690276410398907392}
   m_Layer: 5
   m_Name: Line
   m_TagString: Untagged
@@ -57,7 +58,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 311313efa011949e98b6761d652ad13c, type: 2}
+  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -140,3 +141,15 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &-6690276410398907392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939958458328901475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8dd49609ec726d46a25aa77e72c5be5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
