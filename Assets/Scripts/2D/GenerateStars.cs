@@ -47,7 +47,10 @@ public class GenerateStars : MonoBehaviour
             starList.Add(star.GetComponent<Star>());
         }
         foreach (Star star in starList) {
-            star.FindConnections(starList);
+            star.FindConnections(starList, 15f);
+        }
+        foreach (Star star in starList) {
+            star.GetAccessibles();
         }
         StartCoroutine(NextFrame());        
     }

@@ -83,6 +83,7 @@ public class ConnectTxt : MonoBehaviour
             lr.SetPosition(1, end2);
             lineObj.GetComponent<StarLink>().CreateLink(starList[id1 - 1], starList[id2 - 1]);
         }
+        sr.Close();
     }
 
     private int StrToInt(string str) {

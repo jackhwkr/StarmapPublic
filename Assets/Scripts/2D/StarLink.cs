@@ -5,6 +5,7 @@ using UnityEngine;
 public class StarLink : MonoBehaviour
 {
     LineRenderer lr;
+    public LineRenderer LR { get { return lr; } }
 
     float length;
     public float Length { get { return length; } }

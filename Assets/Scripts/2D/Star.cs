@@ -18,6 +18,9 @@ public class Star : MonoBehaviour
     List<StarLink> links = new();
     public List<StarLink> Links { get { return links; } }
 
+    List<Star> accessibleStars = new();
+    public List<Star> AccessibleStars { get { return accessibleStars; } }
+
     private void Start() {
         string idStr = string.Empty;
         for (int i = 4; i < name.Length; i++) {
@@ -32,7 +35,7 @@ public class Star : MonoBehaviour
         transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>().text = title;
     }
 
-    public void FindConnections(List<Star> starList) {
+    public void FindConnections(List<Star> starList, float checkDist) {
         Star nearestStar = (starList[0] != this) ? starList[0] : starList[1];
         foreach (Star star in starList) {
             if (star == this) continue;
@@ -41,7 +44,7 @@ public class Star : MonoBehaviour
                 nearestStar = star;
             }
 
-            if (Vector3.Distance(transform.position, star.transform.position) <= 15) {
+            if (Vector3.Distance(transform.position, star.transform.position) <= checkDist) {
                 connectedStars.Add(star);
             }
         }
@@ -49,8 +52,24 @@ public class Star : MonoBehaviour
             connectedStars.Add(nearestStar);
             nearestStar.AddConnection(this);
         }
+    }
 
-        
+    public void GetAccessibles() {
+        accessibleStars = new();
+        accessibleStars.Add(this);
+        FollowConnection(this);
+    }
+
+    private void FollowConnection(Star star) {
+        foreach (Star cStar in star.ConnectedStars) {
+            if (!accessibleStars.Contains(cStar)) {
+                accessibleStars.Add(cStar);
+                if (!cStar.AccessibleStars.Contains(this)) {
+                    cStar.AccessibleStars.Add(this);
+                }
+                FollowConnection(cStar);
+            }
+        }
     }
 
     public void AddConnection(Star star) {
