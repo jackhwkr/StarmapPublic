@@ -21,6 +21,9 @@ public class Pathfinder : MonoBehaviour
     [SerializeField]
     TMP_Dropdown dd1, dd2;
 
+    [SerializeField]
+    GameObject resultsPanel;
+
     private void Start() {
         generateStars = GetComponent<GenerateStars>();
     }
@@ -33,6 +36,7 @@ public class Pathfinder : MonoBehaviour
     private void Pathfind(Star start, Star target) {
         stars = target.AccessibleStars;
         if (!stars.Contains(start)) {
+            ToggleResults();
             Debug.Log("Jump distance is not high enough!");
             return;
         }
@@ -55,7 +59,7 @@ public class Pathfinder : MonoBehaviour
 
         SearchStar(target, 0);
 
-        ReturnPath(start);
+        ReturnPath(start, target);
     }
 
     private void SearchStar(Star target, float distanceHere) {
@@ -75,8 +79,16 @@ public class Pathfinder : MonoBehaviour
         }
     }
 
-    private void ReturnPath(Star start) {
+    private void ReturnPath(Star start, Star target) {
         navPath = new();
+        float distance = shortestPaths[stars.IndexOf(start)];
+        if (GetComponent<PathConstraints>().Fuel * 4 < distance) {
+            start.GetComponent<Image>().color = Color.red;
+            target.GetComponent<Image>().color = Color.red;
+            ToggleResults((int)Math.Ceiling(distance / 4));
+            Debug.Log($"Not enough fuel - you would need {(int)Math.Ceiling(distance / 4)}% of your max fuel for this journey.");
+            return;
+        }
         string pathStr = FindPath(start, "");
         pathStr = pathStr[..^4];
         Debug.Log(pathStr);
@@ -87,12 +99,15 @@ public class Pathfinder : MonoBehaviour
         navPath[^1].gameObject.GetComponent<Image>().color = Color.red;
         Debug.Log($"Path length: {shortestPaths[stars.IndexOf(start)]}");
 
-        float distance = shortestPaths[stars.IndexOf(start)];
+        ToggleResults(start, target, distance);
+        Debug.Log($"This journey will take {distance / GetComponent<PathConstraints>().Speed} days!");
+        /*
         if (GetComponent<PathConstraints>().Fuel * 4 < distance) {
-            Debug.Log($"Not enough fuel - you would need {(int)Math.Ceiling(distance / 4)}% of your max fuel for this journey.");
+            
         } else {
-            Debug.Log($"This journey will take {distance / GetComponent<PathConstraints>().Speed} days!");
+            
         }
+        */
     }
 
     private string FindPath(Star star, string str) {
@@ -115,5 +130,42 @@ public class Pathfinder : MonoBehaviour
             str = FindPath(nextNode, str);
         }
         return str;
+    }
+
+    private void ToggleResults(Star start, Star end, float distance)
+    {
+        resultsPanel.transform.GetChild(0).gameObject.SetActive(true); //Success
+        resultsPanel.transform.GetChild(1).gameObject.SetActive(false); //Fuel fail
+        resultsPanel.transform.GetChild(2).gameObject.SetActive(false); //Jump dist fail
+
+        string title = "";
+        string contents = "";
+
+        title = $"Path from star{start.name[start.name.IndexOf(' ')..]} to star{end.name[end.name.IndexOf(' ')..]}:";
+        contents = "Distance travelled: ";
+        contents += (distance.ToString().Length >= 12) ? distance.ToString()[..11] : distance.ToString();
+        contents += $" pc\nFuel required: {(int)(distance / 4)}%\nJourney duration: ";
+        string duration = (distance / GetComponent<PathConstraints>().Speed).ToString();
+
+        contents += (duration.Length >= 10) ? duration[..9] : duration;
+        contents += " days";
+
+        resultsPanel.transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>().text = title;
+        resultsPanel.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = contents;
+    }
+
+    private void ToggleResults(int fuelNeeded) {
+        resultsPanel.transform.GetChild(0).gameObject.SetActive(false); //Success
+        resultsPanel.transform.GetChild(1).gameObject.SetActive(true); //Fuel fail
+        resultsPanel.transform.GetChild(2).gameObject.SetActive(false); //Jump dist fail
+
+        string contents = $"Not enough fuel - you would need {fuelNeeded}% of your max fuel for this journey.";
+        resultsPanel.transform.GetChild(1).GetChild(1).GetComponent<TMP_Text>().text = contents;
+    }
+
+    private void ToggleResults() {
+        resultsPanel.transform.GetChild(0).gameObject.SetActive(false); //Success
+        resultsPanel.transform.GetChild(1).gameObject.SetActive(false); //Fuel fail
+        resultsPanel.transform.GetChild(2).gameObject.SetActive(true); //Jump dist fail
     }
 }

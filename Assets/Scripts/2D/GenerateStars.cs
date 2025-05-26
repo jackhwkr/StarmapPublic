@@ -19,8 +19,8 @@ public class GenerateStars : MonoBehaviour
     List<Star> starList = new List<Star>();
     public List<Star> StarList { get { return starList; } }
 
-    public void Generate() {
-        transform.parent.GetChild(1).gameObject.SetActive(false);
+    private void Start() {
+        //transform.parent.GetChild(1).gameObject.SetActive(false);
         for (int i = 0; i < starCount; i++) {
             //Pick random X and Y coordinate
             int xCoord = Random.Range(-745, 745);
