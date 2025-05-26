@@ -33,7 +33,7 @@ public class Pathfinder : MonoBehaviour
     private void Pathfind(Star start, Star target) {
         stars = target.AccessibleStars;
         if (!stars.Contains(start)) {
-            Debug.Log("Not possible");
+            Debug.Log("Jump distance is not high enough!");
             return;
         }
         foreach (Star star in stars) {
@@ -86,6 +86,13 @@ public class Pathfinder : MonoBehaviour
         navPath[0].gameObject.GetComponent<Image>().color = Color.red;
         navPath[^1].gameObject.GetComponent<Image>().color = Color.red;
         Debug.Log($"Path length: {shortestPaths[stars.IndexOf(start)]}");
+
+        float distance = shortestPaths[stars.IndexOf(start)];
+        if (GetComponent<PathConstraints>().Fuel * 4 < distance) {
+            Debug.Log($"Not enough fuel - you would need {(int)Math.Ceiling(distance / 4)}% of your max fuel for this journey.");
+        } else {
+            Debug.Log($"This journey will take {distance / GetComponent<PathConstraints>().Speed} days!");
+        }
     }
 
     private string FindPath(Star star, string str) {

@@ -6006,6 +6006,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbdce93097bb3934492fdd658eb92043, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  generateStars: {fileID: 61637311}
 --- !u!114 &1939738305
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6058,7 +6059,19 @@ MonoBehaviour:
     m_Options: []
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1939738304}
+        m_TargetAssemblyTypeName: FillDropdown, Assembly-CSharp
+        m_MethodName: OnValueChange
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &1939738306
 MonoBehaviour:
@@ -6490,7 +6503,7 @@ GameObject:
   - component: {fileID: 2101661835}
   - component: {fileID: 2101661837}
   m_Layer: 5
-  m_Name: 'Text:"Fuel: 100"'
+  m_Name: 'Text:"Fuel: 100% (400m)"'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6535,7 +6548,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Fuel: 100'
+  m_text: 'Fuel: 100% (400m)'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6678,6 +6691,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbdce93097bb3934492fdd658eb92043, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  generateStars: {fileID: 61637311}
 --- !u!114 &2122698139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6730,7 +6744,19 @@ MonoBehaviour:
     m_Options: []
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2122698138}
+        m_TargetAssemblyTypeName: FillDropdown, Assembly-CSharp
+        m_MethodName: OnValueChange
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &2122698140
 MonoBehaviour:

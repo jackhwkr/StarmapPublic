@@ -27,7 +27,7 @@ public class ConstellationCounter : MonoBehaviour
             constellations.Add(CheckStar(starList[FindFirstUnsearchedNode()]));
             yield return null;
         }
-        if (constellations.Count > 1) {
+        if (constellations.Count > 1 && false) { //maybe just delete everything in here
             midpointList = GetConstellationMidpoints();
             LinkConstellations();
         } else {
@@ -101,7 +101,9 @@ public class ConstellationCounter : MonoBehaviour
                 sw.WriteLine($" > {star.ID}");
             }
             sw.WriteLine("}");
-            sw.WriteLine($"Midpoint = ({midpointList[it - 1].x}, {midpointList[it - 1].y})");
+            if (midpointList != null) {
+                sw.WriteLine($"Midpoint = ({midpointList[it - 1].x}, {midpointList[it - 1].y})");
+            }
             sw.WriteLine();
             it++;
         }

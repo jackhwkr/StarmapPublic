@@ -16,6 +16,7 @@ public class PathConstraints : MonoBehaviour
     GenerateStars generateStars;
     private void Start() {
         generateStars = GetComponent<GenerateStars>();
+        UpdateValues();
     }
 
     public void UpdateValues() {
@@ -31,6 +32,9 @@ public class PathConstraints : MonoBehaviour
         foreach (Star star in generateStars.StarList) {
             star.ConnectedStars.Clear();
             star.Links.Clear();
+            if (star.GetComponent<Image>().color == Color.green) {
+                star.GetComponent<Image>().color = Color.white;
+            }
         }
 
         foreach (Star star in generateStars.StarList) {

@@ -16,5 +16,8 @@ public class SliderText : MonoBehaviour
 
     public void UpdateText() {
         text.text = $"{text.text[..text.text.IndexOf(':')]}: {slider.value}";
+        if (name == "Text:\"Fuel: 100\"") {
+            text.text = $"{text.text}% ({4*slider.value}m)";
+        }
     }
 }
