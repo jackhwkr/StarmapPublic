@@ -1,14 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
-using Unity.VisualScripting;
-using Unity.VisualScripting.Antlr3.Runtime.Collections;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using static UnityEngine.GraphicsBuffer;
 
 public class Pathfinder : MonoBehaviour
 {
@@ -30,6 +25,7 @@ public class Pathfinder : MonoBehaviour
 
     public void Button() {
         stars = generateStars.StarList;
+        ShowResults(false);
         Pathfind(stars[dd1.value], stars[dd2.value]);
     }
 
@@ -134,6 +130,7 @@ public class Pathfinder : MonoBehaviour
 
     private void ToggleResults(Star start, Star end, float distance)
     {
+        //ShowResults(false);
         resultsPanel.transform.GetChild(0).gameObject.SetActive(true); //Success
         resultsPanel.transform.GetChild(1).gameObject.SetActive(false); //Fuel fail
         resultsPanel.transform.GetChild(2).gameObject.SetActive(false); //Jump dist fail
@@ -152,20 +149,29 @@ public class Pathfinder : MonoBehaviour
 
         resultsPanel.transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>().text = title;
         resultsPanel.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = contents;
+        ShowResults(true);
     }
 
     private void ToggleResults(int fuelNeeded) {
+        //ShowResults(false);
         resultsPanel.transform.GetChild(0).gameObject.SetActive(false); //Success
         resultsPanel.transform.GetChild(1).gameObject.SetActive(true); //Fuel fail
         resultsPanel.transform.GetChild(2).gameObject.SetActive(false); //Jump dist fail
 
         string contents = $"Not enough fuel - you would need {fuelNeeded}% of your max fuel for this journey.";
         resultsPanel.transform.GetChild(1).GetChild(1).GetComponent<TMP_Text>().text = contents;
+        ShowResults(true);
     }
 
     private void ToggleResults() {
+        //ShowResults(false);
         resultsPanel.transform.GetChild(0).gameObject.SetActive(false); //Success
         resultsPanel.transform.GetChild(1).gameObject.SetActive(false); //Fuel fail
         resultsPanel.transform.GetChild(2).gameObject.SetActive(true); //Jump dist fail
+        ShowResults(true);
+    }
+
+    private void ShowResults(bool moveUp) {
+        resultsPanel.GetComponent<Animator>().SetBool("MoveUp", moveUp);
     }
 }

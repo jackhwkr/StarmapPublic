@@ -12,6 +12,9 @@ public class FillDropdown : MonoBehaviour
     [SerializeField]
     GenerateStars generateStars;
 
+    [SerializeField]
+    Animator animator;
+
     private void Start() {
         dropdown = GetComponent<TMP_Dropdown>();
         foreach (TMP_Dropdown dd in transform.parent.GetComponentsInChildren<TMP_Dropdown>()) {
@@ -29,7 +32,19 @@ public class FillDropdown : MonoBehaviour
         if (otherDropdown.value != selectedValue) {
             generateStars.StarList[selectedValue].GetComponent<Image>().color = Color.white;
         }
+        foreach (Star star in generateStars.StarList) {
+            if (star.GetComponent<Image>().color == Color.green) {
+                star.GetComponent<Image>().color = Color.white;
+            }
+        }
+        foreach (LineRenderer lr in generateStars.StarList[0].transform.parent.GetComponentsInChildren<LineRenderer>()) {
+            lr.startColor = Color.white;
+            lr.endColor = Color.white;
+        }
+
         selectedValue = dropdown.value;
         generateStars.StarList[selectedValue].GetComponent<Image>().color = Color.red;
+
+        animator.SetBool("MoveUp", false);
     }
 }
