@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -43,7 +41,6 @@ public class PathConstraints : MonoBehaviour
         foreach (Star star in generateStars.StarList) {
             star.GetAccessibles();
         }
-        //Debug.Log("Writing File...");
         GetComponent<ConnectTxt>().WriteFile(generateStars.StarList);
     }
 }

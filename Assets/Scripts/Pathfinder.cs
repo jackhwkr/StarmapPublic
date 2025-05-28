@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -97,13 +96,6 @@ public class Pathfinder : MonoBehaviour
 
         ToggleResults(start, target, distance);
         Debug.Log($"This journey will take {distance / GetComponent<PathConstraints>().Speed} days!");
-        /*
-        if (GetComponent<PathConstraints>().Fuel * 4 < distance) {
-            
-        } else {
-            
-        }
-        */
     }
 
     private string FindPath(Star star, string str) {
@@ -130,7 +122,6 @@ public class Pathfinder : MonoBehaviour
 
     private void ToggleResults(Star start, Star end, float distance)
     {
-        //ShowResults(false);
         resultsPanel.transform.GetChild(0).gameObject.SetActive(true); //Success
         resultsPanel.transform.GetChild(1).gameObject.SetActive(false); //Fuel fail
         resultsPanel.transform.GetChild(2).gameObject.SetActive(false); //Jump dist fail
@@ -153,7 +144,6 @@ public class Pathfinder : MonoBehaviour
     }
 
     private void ToggleResults(int fuelNeeded) {
-        //ShowResults(false);
         resultsPanel.transform.GetChild(0).gameObject.SetActive(false); //Success
         resultsPanel.transform.GetChild(1).gameObject.SetActive(true); //Fuel fail
         resultsPanel.transform.GetChild(2).gameObject.SetActive(false); //Jump dist fail
@@ -164,7 +154,6 @@ public class Pathfinder : MonoBehaviour
     }
 
     private void ToggleResults() {
-        //ShowResults(false);
         resultsPanel.transform.GetChild(0).gameObject.SetActive(false); //Success
         resultsPanel.transform.GetChild(1).gameObject.SetActive(false); //Fuel fail
         resultsPanel.transform.GetChild(2).gameObject.SetActive(true); //Jump dist fail

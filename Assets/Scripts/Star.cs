@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -29,7 +28,6 @@ public class Star : MonoBehaviour
 
         id = Convert.ToInt32(idStr);
 
-        //TEMPTITLE
         title = name;
 
         transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>().text = title;
@@ -80,7 +78,6 @@ public class Star : MonoBehaviour
         links.Add(link);
     }
     public void ShowInfo() {
-        //Debug.Log(title);
         transform.GetChild(0).gameObject.SetActive(!transform.GetChild(0).gameObject.activeSelf);
     }
 }

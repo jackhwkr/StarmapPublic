@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class GenerateStars : MonoBehaviour
@@ -20,7 +19,6 @@ public class GenerateStars : MonoBehaviour
     public List<Star> StarList { get { return starList; } }
 
     private void Start() {
-        //transform.parent.GetChild(1).gameObject.SetActive(false);
         for (int i = 0; i < starCount; i++) {
             //Pick random X and Y coordinate
             int xCoord = Random.Range(-745, 745);
@@ -57,7 +55,6 @@ public class GenerateStars : MonoBehaviour
 
     IEnumerator NextFrame() {
         yield return null;
-        //GetComponent<ConnectTxt>().WriteFile(starList);
         GetComponent<ConstellationCounter>().ActivateThis(starList);
     }
 }

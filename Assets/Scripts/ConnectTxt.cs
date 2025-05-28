@@ -35,8 +35,6 @@ public class ConnectTxt : MonoBehaviour
         }
 
         sw.Close();
-        //Debug.Log("file closed");
-
         DrawConnections();
     }
 

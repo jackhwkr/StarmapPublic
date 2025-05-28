@@ -27,12 +27,7 @@ public class ConstellationCounter : MonoBehaviour
             constellations.Add(CheckStar(starList[FindFirstUnsearchedNode()]));
             yield return null;
         }
-        if (constellations.Count > 1 && false) { //maybe just delete everything in here
-            midpointList = GetConstellationMidpoints();
-            LinkConstellations();
-        } else {
-            WriteToFile();
-        }
+        WriteToFile();
     }
 
     private List<Star> CheckStar(Star starterStar) {

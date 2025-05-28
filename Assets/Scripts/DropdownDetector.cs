@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class DropdownDetector : MonoBehaviour
@@ -15,6 +13,8 @@ public class DropdownDetector : MonoBehaviour
     }
 
     private void OnDisable() {
-        animator.SetBool("DropdownOpen", false);
+        if (animator != null) {
+            animator.SetBool("DropdownOpen", false);
+        }
     }
 }

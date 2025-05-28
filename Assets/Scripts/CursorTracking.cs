@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CursorTracking : MonoBehaviour
@@ -29,6 +27,5 @@ public class CursorTracking : MonoBehaviour
         mousePosition = Input.mousePosition;
         constraintsAnimator.SetBool("MouseHover", constraintsMenuRect.Contains(mousePosition));
         selectorAnimator.SetBool("MouseHover", selectorPanelRect.Contains(mousePosition));
-        Debug.Log(mousePosition);
     }
 }
